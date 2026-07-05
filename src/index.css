@@ -247,3 +247,78 @@ input:focus-visible {
   .btn { transition: filter 120ms ease; }
   .btn:active { filter: brightness(1.15); }
 }
+
+/* ---------- Game ---------- */
+
+.shell.game { gap: 14px; }
+
+.scoreboard { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+
+.quests { display: flex; justify-content: center; gap: 12px; }
+
+.q {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--muted);
+}
+.q.now { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 12px rgba(201,166,75,0.25); }
+.q.ok  { border-color: var(--ok); background: rgba(111,175,126,0.15); color: var(--ok); }
+.q.bad { border-color: var(--evil); background: rgba(164,75,87,0.18); color: var(--evil); }
+.q-note {
+  position: absolute; bottom: -7px; right: -4px;
+  font-size: 0.6rem; background: var(--ink-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 1px 5px; color: var(--muted); font-family: 'Alegreya Sans', sans-serif;
+}
+
+.track { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.track-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-right: 4px; }
+.bad-dot { background: var(--evil) !important; }
+.ok-dot  { background: var(--ok) !important; }
+
+.role-card { position: relative; }
+.role-card.good { border-color: rgba(111,175,126,0.5); }
+.role-card.evil { border-color: rgba(164,75,87,0.6); }
+.role-name { font-family: 'Cinzel', serif; margin: 0; color: var(--gold-soft); letter-spacing: 0.06em; }
+.role-toggle {
+  position: absolute; top: 10px; right: 10px;
+  background: none; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: 0.75rem; padding: 4px 10px; cursor: pointer;
+}
+.reveal {
+  margin: 0; padding: 10px 12px; border-left: 3px solid var(--gold);
+  background: rgba(201,166,75,0.08); font-size: 1.02rem;
+}
+
+.phase-title { font-family: 'Cinzel', serif; font-size: 1.05rem; margin: 0; color: var(--gold-soft); letter-spacing: 0.05em; }
+.proposal { margin: 0; font-size: 1.1rem; font-weight: 500; }
+
+.pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pick {
+  width: 100%; min-height: 50px; text-align: left; padding: 0 14px;
+  background: var(--ink); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--parchment); font-size: 1.05rem; font-family: inherit; cursor: pointer;
+}
+.pick.picked { border-color: var(--gold); background: rgba(201,166,75,0.12); color: var(--gold-soft); }
+
+.btn-row { display: flex; gap: 12px; }
+.btn-row .btn { flex: 1; }
+.btn.approve { background: rgba(111,175,126,0.18); border-color: var(--ok); color: #b9e3c4; font-weight: 700; }
+.btn.reject  { background: rgba(164,75,87,0.18); border-color: var(--evil); color: #e6b3ba; font-weight: 700; }
+
+.card.slim { padding: 12px 16px; gap: 6px; }
+.card.slim summary { cursor: pointer; color: var(--muted); font-size: 0.95rem; }
+.vote-detail { margin-top: 8px; line-height: 1.7; }
+
+.winner { font-family: 'Cinzel', serif; text-align: center; letter-spacing: 0.12em; margin: 0; font-size: 1.6rem; }
+.winner.good { color: var(--ok); }
+.winner.evil { color: var(--evil); }
+
+.badge.good { color: var(--ok); border-color: var(--ok); }
+.badge.evil { color: var(--evil); border-color: var(--evil); }
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--parchment); }
+.opt.disabled { opacity: 0.45; }
+.opt input { width: 20px; height: 20px; accent-color: var(--gold); }

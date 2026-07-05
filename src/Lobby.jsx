@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from './supabaseClient'
+import Game from './Game'
 
 export default function Lobby({ userId, initialRoom, me, onLeave }) {
   const [room, setRoom] = useState(initialRoom)
   const [players, setPlayers] = useState([])
   const [online, setOnline] = useState(new Set())
   const [error, setError] = useState('')
+  const [opts, setOpts] = useState({ percival: false, morgana: false, mordred: false, oberon: false })
   const channelRef = useRef(null)
 
   const isHost = me.user_id === userId && me.is_host
@@ -74,12 +76,20 @@ export default function Lobby({ userId, initialRoom, me, onLeave }) {
 
   async function handleStart() {
     setError('')
-    const { error } = await supabase
-      .from('rooms')
-      .update({ status: 'in_game' })
-      .eq('id', room.id)
+    const { error } = await supabase.rpc('start_game', {
+      p_room_id: room.id,
+      p_options: opts,
+    })
     if (error) setError(error.message)
     // Everyone (including the host) picks up the change via realtime.
+  }
+
+  function toggleOpt(key) {
+    setOpts((cur) => {
+      const next = { ...cur, [key]: !cur[key] }
+      if (key === 'morgana' && !next.morgana) next.percival = false // Percival requires Morgana
+      return next
+    })
   }
 
   async function handleLeave() {
@@ -87,21 +97,8 @@ export default function Lobby({ userId, initialRoom, me, onLeave }) {
     onLeave()
   }
 
-  if (room.status === 'in_game') {
-    return (
-      <div className="shell centered">
-        <div className="card">
-          <h2 className="deck-title">The quest begins</h2>
-          <p className="muted">
-            Role dealing arrives in Phase 2. For now this confirms the room
-            status synced to every player in real time.
-          </p>
-          <button className="btn ghost" onClick={onLeave}>
-            Back to start
-          </button>
-        </div>
-      </div>
-    )
+  if (room.status === 'in_game' || room.status === 'finished') {
+    return <Game room={room} players={players} me={me} userId={userId} />
   }
 
   return (
@@ -133,6 +130,28 @@ export default function Lobby({ userId, initialRoom, me, onLeave }) {
 
         {count < 5 && (
           <p className="muted small">Need at least 5 players to start.</p>
+        )}
+
+        {isHost && (
+          <div className="options">
+            <p className="eyebrow">Optional roles</p>
+            {[
+              ['morgana', 'Morgana — appears as Merlin to Percival'],
+              ['percival', 'Percival — sees Merlin & Morgana (needs Morgana)'],
+              ['mordred', 'Mordred — hidden from Merlin'],
+              ['oberon', 'Oberon — evil, but unknown to all'],
+            ].map(([key, label]) => (
+              <label key={key} className={`opt ${key === 'percival' && !opts.morgana ? 'disabled' : ''}`}>
+                <input
+                  type="checkbox"
+                  checked={opts[key]}
+                  disabled={key === 'percival' && !opts.morgana}
+                  onChange={() => toggleOpt(key)}
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
         )}
 
         {isHost ? (

@@ -1,6 +1,8 @@
-# Avalon Online — Phase 1 (Lobby)
+# Avalon Online — Complete Game
 
-Real-time multiplayer lobby for *The Resistance: Avalon*. Players open a URL on their phones, create or join a room by code, and see the live player list. Game logic (roles, quests) comes in Phases 2–3.
+Full real-time multiplayer *The Resistance: Avalon* for 5–10 phones: lobby by room code, server-side secret role dealing (Merlin, Percival, Morgana, Mordred, Oberon), team proposals, simultaneous voting with the 5-rejection vote track, secret quest cards (fail counts only ever revealed), the two-fail rule on Quest 4 at 7+ players, assassination endgame, full role reveal, and play-again.
+
+**Security model:** all game logic runs in SECURITY DEFINER Postgres functions; roles/reveals/votes/cards are protected by per-player RLS and are never sent to clients who shouldn't see them. Verified by a 42-assertion simulation suite (`supabase/migrations` apply cleanly to Postgres 16) plus a live end-to-end game.
 
 **Stack:** React (Vite) + Supabase (Postgres, Realtime, Anonymous Auth, RLS). Deploys to Vercel.
 
@@ -11,7 +13,7 @@ Real-time multiplayer lobby for *The Resistance: Avalon*. Players open a URL on 
 The Supabase side is **fully configured and smoke-tested** — you don't need to redo it:
 
 - Project **avalon** created (`jlztqbzntounkidsutpr`, us-east-1)
-- Migration `supabase/migrations/0001_phase1_lobby.sql` executed (tables, RLS, functions, realtime)
+- Migrations `0001_phase1_lobby.sql` AND `0002_game.sql` both executed on the live project (tables, RLS, all game functions, realtime)
 - Anonymous sign-ins **enabled** and verified end-to-end
 - Backend smoke test passed: room created + joined via RPC by two anonymous users; direct table INSERT correctly rejected (403). A leftover test room exists in the DB — delete via Table Editor if you like.
 - Project URL and publishable key are baked into `src/supabaseClient.js` as fallbacks (publishable keys are safe in client code; RLS enforces access), and `.env` is included for local dev. **No Vercel env vars needed.**
