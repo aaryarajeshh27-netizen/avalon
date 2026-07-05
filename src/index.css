@@ -1,0 +1,249 @@
+:root {
+  --ink: #10131f;        /* midnight castle */
+  --ink-2: #1a1f31;      /* raised surface */
+  --line: #2c3350;       /* hairline */
+  --gold: #c9a64b;       /* inscription gold */
+  --gold-soft: #e6cf8f;
+  --parchment: #ece4d2;  /* body text */
+  --muted: #8f96ad;
+  --evil: #a44b57;       /* reserved for errors / evil accents */
+  --ok: #6faf7e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: 'Alegreya Sans', system-ui, sans-serif;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100dvh; }
+
+.shell {
+  max-width: 460px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.shell.centered { justify-content: center; }
+
+/* ---------- Landing ---------- */
+
+.brand { text-align: center; }
+
+.brand h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  letter-spacing: 0.14em;
+  margin: 0;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Card & fields ---------- */
+
+.card {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field span {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+input {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--parchment);
+  font-size: 1.1rem;
+  font-family: inherit;
+  padding: 14px;
+  width: 100%;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+.code-input {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- Buttons: big tap targets ---------- */
+
+.btn {
+  min-height: 54px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 16px;
+}
+
+.btn.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #241d0c;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.btn.primary:disabled {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  min-height: 44px;
+}
+
+.btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+
+/* ---------- Lobby ---------- */
+
+.lobby-head { text-align: center; padding-top: 8px; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+/* Signature element: the code as a gold inscription */
+.room-code {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 17vw, 4.4rem);
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-indent: 0.22em; /* optically recenter tracked text */
+  margin: 4px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.roster-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.roster-head h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--gold-soft);
+}
+
+.deck-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-soft);
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.count.ok { color: var(--ok); }
+
+.roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.roster-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.08rem;
+}
+
+.roster-row:last-child { border-bottom: none; }
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.dot.on { background: var(--ok); }
+
+.pname em { color: var(--muted); font-style: normal; font-size: 0.9em; }
+
+.badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* ---------- Text utilities ---------- */
+
+.muted { color: var(--muted); margin: 0; }
+.small { font-size: 0.9rem; }
+.error { color: var(--evil); margin: 0; font-weight: 500; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: filter 120ms ease; }
+  .btn:active { filter: brightness(1.15); }
+}
